@@ -1,0 +1,33 @@
+# Mechanical checks for an assistant repository. They enforce the rules the
+# repository runs under; they never judge whether its contents are true.
+# Truth is the owner's job at review. See .github/checks.py for the list.
+name: checks
+
+on:
+  pull_request:
+  push:
+    branches: ["checkin/**"]   # the secret scan runs on every push to a proposal branch
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Structural checks (C1–C7)
+        if: github.event_name != 'pull_request'
+        run: python3 .github/checks.py .
+
+      - name: Structural + pull-request checks (C1–C9)
+        if: github.event_name == 'pull_request'
+        run: |
+          git fetch --no-tags origin "${{ github.base_ref }}"
+          CHANGED=$(git diff --name-only "origin/${{ github.base_ref }}...HEAD")
+          echo "changed files:"; echo "$CHANGED"
+          # shellcheck disable=SC2086
+          python3 .github/checks.py . --changed $CHANGED --base-ref "origin/${{ github.base_ref }}"

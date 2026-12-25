@@ -1,0 +1,2 @@
+# nothing from the platform belongs here — memory, caches, chat history live in the platform
+.DS_Store
