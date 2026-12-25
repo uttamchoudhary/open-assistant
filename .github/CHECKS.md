@@ -1,4 +1,4 @@
-# .github/
+# .github/ — the checks
 
 Git-host-specific files: the checks workflow and the script it runs. Like
 `platform/`, this directory belongs to the hosting around Juno, not to Juno.
