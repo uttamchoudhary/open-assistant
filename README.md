@@ -4,7 +4,7 @@ This repository is a **canon**: everything one assistant is, in plain text. The 
 
 It is the first worked example of the **Open Assistant** doctrine, which explains why the files are shaped this way and how an assistant like this moves between platforms without losing itself:
 
-> **Open Assistant — the doctrine:** https://gist.github.com/uttamchoudhary/70a30b6fb0c0153907a8f3c4fa419807 (CC BY 4.0)
+> **Open Assistant — the doctrine:** https://gist.github.com/uttamchoudhary/35fb88baf57576c10094a4c9afa7553b (CC BY 4.0)
 
 This file is the only place in the repository that mentions the doctrine. Juno does not need it to run.
 
